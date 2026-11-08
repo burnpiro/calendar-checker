@@ -26,6 +26,8 @@ Chrome's [image requirements](https://developer.chrome.com/docs/webstore/images)
 
 `popup-toolbar.png` is a genuine capture of the **800 × 600 floating toolbar popup**, opened by clicking the pinned extension icon over the Calendar Checker website. The actual toolbar badge is visible above it (21:35 in this capture). The website backdrop is served from local files and all calendar data is fictional; no image composition or generated toolbar is used. This native browser-frame image is separate from the five store-sized screenshot slots above.
 
+**Upload `popup-anchored-1280x800.png` to the Chrome Web Store.** It is a 1280 × 800, 24-bit RGB PNG with no transparency or padding. It crops the original browser capture around the complete popup and toolbar icon, then scales it uniformly; the original `popup-toolbar.png` remains available at native resolution. Use this as an alternative to one of the five primary screenshots.
+
 For this capture, run the existing fixture generator in headed mode after building:
 
 ```sh
