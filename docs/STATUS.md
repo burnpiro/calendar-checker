@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-08.
 
+## Chrome Web Store promotional artwork · 2026-11-08
+
+Created a matching pair of original promotional designs in `marketing/chrome-web-store/promo/`: **440×280 small tile** and **1400×560 marquee**, each supplied as self-contained SVG and upload-ready PNG. Dark violet backgrounds, mint accents, the existing calendar identity and layered calendar illustrations communicate **Privacy first. 100% free. No subscriptions. No hidden costs.** without reusing app screenshots or real user data. SVG lettering is outlined for portable rendering.
+
+Local authoring scripts use macOS Swift/CoreText for glyph outlines and the existing isolated Playwright Chromium runtime for standards-compliant SVG rasterization, with network requests blocked. No package, permission, application/website behavior or Google configuration changes. Native ImageMagick SVG rasterization was rejected during visual QA because it misplaced pivoted transforms and lost gradients; the final PNGs were rendered correctly in Chromium and visually inspected at their intended dimensions.
+
+Validation: both PNG headers confirm exact dimensions, 8-bit RGB channels and no alpha; both SVG canvases match their exports, with no linked images, fonts or scripts. Generation completed successfully and text-width checks passed. `npm run check` also passes with 248 unit/adapter tests, TypeScript, formatting, build and release audits. The source/vector files and reproduction instructions are saved locally. No Store upload or publication was performed.
+
 ## Calendar links, quick time-zone swap and toolbar screenshot · 2026-11-08
 
 Added an external Google Calendar link beside each calendar in the account-grouped sidebar. The link is separate from the visibility label, so opening it does not toggle the calendar. URLs encode the specific connected account, calendar and current display zone; no new permission or provider request is introduced. Normal event links retain their original Google-provided URL. Busy-only details now offer **View busy time in Google Calendar**, opening that calendar on the busy interval's date in the displayed time zone. Free/busy responses do not contain an event ID or details link, so this is calendar/day navigation rather than a fabricated event deep link. Google web navigation is separate from the Calendar API contract and still needs a real signed-in click-through check.
