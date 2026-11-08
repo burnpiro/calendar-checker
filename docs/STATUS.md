@@ -1,6 +1,18 @@
 # Implementation status
 
-Last updated: 2026-11-05.
+Last updated: 2026-11-08.
+
+## Calendar links, quick time-zone swap and toolbar screenshot · 2026-11-08
+
+Added an external Google Calendar link beside each calendar in the account-grouped sidebar. The link is separate from the visibility label, so opening it does not toggle the calendar. URLs encode the specific connected account, calendar and current display zone; no new permission or provider request is introduced. Normal event links retain their original Google-provided URL. Busy-only details now offer **View busy time in Google Calendar**, opening that calendar on the busy interval's date in the displayed time zone. Free/busy responses do not contain an event ID or details link, so this is calendar/day navigation rather than a fabricated event deep link. Google web navigation is separate from the Calendar API contract and still needs a real signed-in click-through check.
+
+Added **Swap** beside the primary/secondary time-zone labels in both the popup and full calendar. It saves one validated partial preference patch, updates other open surfaces and survives reload. The original preference values are exchanged, preserving the device-following sentinel when applicable. The control appears only when a distinct secondary zone is configured; it does not change event instants or event time zones.
+
+Regenerated the fictional public screenshot set and captured `marketing/chrome-web-store/popup-toolbar.png` from the native, disposable Chromium window: the extension's popup page is displayed in a tab so the real pinned toolbar icon and **11:30** badge fit in the same uncomposited image. This supporting browser-frame capture is not one of the five store-sized images. No personal Chrome profile, real calendar data or Google traffic was used. Optional native capture mode keeps only the isolated fixture window open until its completion marker is written; fixture code remains outside the extension bundle.
+
+Validation: `npm run check` passes with **248 unit/adapter tests**, TypeScript, formatting, production build, three release-auditor tests and bundle audit. All **22 isolated Chromium extension tests** pass, including account/calendar link navigation without visibility changes and popup/full-calendar time-zone swap persistence. The native screenshot generator completed and its toolbar badge was visually inspected. Both desktop/mobile website gallery checks pass, including four accessibility scans and local-resource isolation. No source, website or store publication is part of this change; the existing store draft and production-identity ZIP still contain the previous application build.
+
+Next concrete task: reload the local unpacked extension, use the new sidebar and Busy links with the intended Google account, and try Swap with two configured zones. Rebuild/revalidate the separate production package before any later store upload.
 
 ## Production OAuth and store preparation · 2026-11-05
 

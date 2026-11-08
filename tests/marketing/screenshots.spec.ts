@@ -1,4 +1,4 @@
-import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { access, cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium, expect, test, type BrowserContext } from "@playwright/test";
@@ -162,7 +162,8 @@ event(21, "Dinner with friends", "personal", "19:00", "21:00");
 event(26, "Team offsite", "product", "00:00", "00:00", true, 2);
 
 test("capture public screenshots using fictional accounts and local event fixtures", async () => {
-  test.setTimeout(90_000);
+  const nativeCapture = process.env.CALENDAR_NATIVE_CAPTURE === "1";
+  test.setTimeout(nativeCapture ? 600_000 : 90_000);
   const root = await mkdtemp(join(tmpdir(), "calendar-public-screens-"));
   let context: BrowserContext | undefined;
   try {
@@ -178,7 +179,7 @@ test("capture public screenshots using fictional accounts and local event fixtur
     await writeFile(join(extension, "manifest.json"), JSON.stringify(manifest));
     context = await chromium.launchPersistentContext(join(root, "profile"), {
       channel: "chromium",
-      headless: true,
+      headless: !nativeCapture,
       viewport: { width: 1280, height: 800 },
       deviceScaleFactor: 1,
       args: [
@@ -445,6 +446,42 @@ test("capture public screenshots using fictional accounts and local event fixtur
       path: "site/assets/screens/popup.png",
       animations: "disabled",
     });
+    if (nativeCapture) {
+      // The native toolbar isn't part of a Playwright page screenshot. Keep
+      // this fictional, network-isolated browser available for an OS capture.
+      await page.evaluate(() =>
+        chrome.runtime.sendMessage({
+          namespace: "calendar-checker",
+          command: {
+            type: "UPDATE_SETTINGS",
+            settings: { showEventBadge: true },
+          },
+        }),
+      );
+      await expect
+        .poll(() => page.evaluate(() => chrome.action.getBadgeText({})))
+        .toMatch(/^\d{1,2}:\d{2}$/);
+      await writeFile(
+        "test-results/marketing/native-capture-ready.json",
+        JSON.stringify({ profile: root, extensionId: id }),
+      );
+      console.log(
+        "Fictional popup and real toolbar time badge ready for native capture.",
+      );
+      await expect
+        .poll(
+          async () => {
+            try {
+              await access("test-results/marketing/native-capture-done");
+              return true;
+            } catch {
+              return false;
+            }
+          },
+          { timeout: 480_000, intervals: [1000] },
+        )
+        .toBe(true);
+    }
   } finally {
     await context?.close();
     await rm(root, { recursive: true, force: true });
