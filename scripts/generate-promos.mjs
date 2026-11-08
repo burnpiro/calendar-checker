@@ -60,7 +60,7 @@ const labels = [
   },
   {
     id: "second",
-    text: "One calmer view.",
+    text: "One clear view.",
     size: 76,
     weight: "bold",
     tracking: -3,
@@ -157,7 +157,7 @@ try {
   const marquee = wrap(
     1400,
     560,
-    "Calendar Checker — Every calendar. One calmer view.",
+    "Calendar Checker — Every calendar. One clear view.",
     `
  <circle cx="1350" cy="520" r="370" fill="#694699" opacity=".24"/>
  <circle cx="1133" cy="270" r="242" fill="none" stroke="#bda8f5" stroke-opacity=".13"/>
@@ -178,7 +178,11 @@ try {
  ${text("artNote", 948, 501, "#c4bfd6")}
  `,
   );
-  browser = await chromium.launch({ channel: "chromium", headless: true });
+  browser = await chromium.launch({
+    channel: "chromium",
+    headless: true,
+    args: ["--disable-gpu"],
+  });
   const context = await browser.newContext({ deviceScaleFactor: 1 });
   await context.route("**/*", (route) => route.abort());
   for (const [name, svg, w, h] of [
@@ -192,6 +196,12 @@ try {
     await page.setViewportSize({ width: w, height: h });
     await page.setContent(
       `<html><head><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#151d35}svg{display:block}</style></head><body>${svg}</body></html>`,
+    );
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        ),
     );
     await page.screenshot({ path: png, omitBackground: false });
     await page.close();

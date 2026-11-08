@@ -18,7 +18,7 @@ Regenerate after installing the pinned dependencies and Playwright Chromium:
 npm run screenshots
 ```
 
-If Chromium was installed in a custom location, set `PLAYWRIGHT_BROWSERS_PATH` to that location when running the command. The same images are copied into `site/assets/screens/`; an extra 800 × 600 popup capture is generated only for the website.
+If Chromium was installed in a custom location, set `PLAYWRIGHT_BROWSERS_PATH` to that location when running the command. The same images are copied into `site/assets/screens/`; an extra 800 × 600 content-only popup capture is saved in ignored `test-results/marketing/popup-content.png`. The website’s public Popup image is the toolbar-anchored capture, so routine regeneration does not replace it with a tab screenshot.
 
 Chrome's [image requirements](https://developer.chrome.com/docs/webstore/images) permit one to five 1280 × 800 or 640 × 400 screenshots. Upload the five PNGs, not the smaller popup capture. The root GPL-3.0 license applies to these project assets.
 

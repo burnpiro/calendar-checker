@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-08.
 
+## Clearer wording and shared toolbar popup screenshot · 2026-11-08
+
+Replaced “One calmer view” with **Every calendar. One clear view.** in the website headline/social copy and marquee promotional artwork, including its outlined SVG source. Regenerated and visually inspected both exact-size RGB promo PNGs. The rasterizer now waits for two paint frames and disables GPU rendering to avoid an observed incomplete-frame export. No extension behavior, scopes or permissions changed.
+
+Refreshed the real toolbar-anchored popup capture over the updated website using fictional data and the already authorized macOS screen-capture workflow. The website’s **Popup** gallery and toolbar illustration now reuse that 1280×800 image, with matching dimensions, alt text and caption. The screenshot fixture writes its content-only popup view to ignored test output so it cannot overwrite the anchored public image. The native browser-frame original and upload-ready crop remain available in the marketing directory.
+
+Validation: `npm run check` passes with 248 unit/adapter tests, TypeScript, formatting, build, three release-auditor tests and bundle audit. The native capture fixture passes. Both desktop/mobile website checks pass with gallery loading, keyboard/dialog behavior, zero horizontal overflow, resource isolation and four accessibility scans. PNG headers confirm the 440×280, 1400×560 and 1280×800 exports are 8-bit RGB without alpha. Publication is limited to website copy/gallery in a worktree based on the existing public main; unrelated local app commits are not included. Published website commit `57ca68b`; [Pages deployment 42521484691](https://github.com/burnpiro/calendar-checker/actions/runs/42521484691) succeeded. All three changed served files match local SHA-256 hashes. Live browser inspection confirms the new headline and the selected Popup gallery with its complete anchored screenshot. No Web Store upload or release was performed. Next concrete task: use the refreshed marketing assets for the existing store draft when requested.
+
 ## Chrome Web Store promotional artwork · 2026-11-08
 
 Created a matching pair of original promotional designs in `marketing/chrome-web-store/promo/`: **440×280 small tile** and **1400×560 marquee**, each supplied as self-contained SVG and upload-ready PNG. Dark violet backgrounds, mint accents, the existing calendar identity and layered calendar illustrations communicate **Privacy first. 100% free. No subscriptions. No hidden costs.** without reusing app screenshots or real user data. SVG lettering is outlined for portable rendering.

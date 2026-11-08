@@ -443,7 +443,7 @@ test("capture public screenshots using fictional accounts and local event fixtur
     await page.goto(`chrome-extension://${id}/popup.html`);
     await expect(page.locator(".calendar-event:visible").first()).toBeVisible();
     await page.screenshot({
-      path: "site/assets/screens/popup.png",
+      path: "test-results/marketing/popup-content.png",
       animations: "disabled",
     });
     if (nativeCapture) {
