@@ -200,8 +200,29 @@
   gap: 11px;
   padding: 9px 6px;
   border-radius: 8px;
-  cursor: pointer;
   min-width: 0;
+}
+.calendar-list-toggle {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.calendar-open-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  color: var(--muted);
+}
+.calendar-open-link:hover {
+  background: var(--card);
+  color: var(--accent);
 }
 .calendar-list-item:hover {
   background: var(--accent-light);
@@ -427,6 +448,22 @@
   gap: 5px;
   font-size: 9px;
   color: var(--muted);
+}
+.zone-swap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 10px;
+  cursor: pointer;
+}
+.zone-swap:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .small-link {
   display: inline-flex;

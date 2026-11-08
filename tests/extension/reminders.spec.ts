@@ -356,6 +356,26 @@ test("secondary-zone week labels, hover details and preference changes stay insi
     const row = popup.locator('.calendar-slot-header[data-time="11:00:00"]');
     await expect(row.locator(".calendar-secondary-hour")).toHaveText("20:00");
     await expect(row.locator(".calendar-secondary-hour")).toBeInViewport();
+    const fullCalendar = await session.context.newPage();
+    await fullCalendar.goto(`chrome-extension://${session.id}/calendar.html`);
+    await popup
+      .getByRole("button", { name: "Swap time zones", exact: true })
+      .click();
+    await expect(popup.locator(".zone-label")).toHaveText("Asia/Tokyo · UTC");
+    await expect(fullCalendar.locator(".zone-label")).toHaveText(
+      "Asia/Tokyo · UTC",
+    );
+    await popup.reload();
+    await expect(popup.locator(".zone-label")).toHaveText("Asia/Tokyo · UTC");
+    await fullCalendar
+      .getByRole("button", { name: "Swap time zones", exact: true })
+      .click();
+    await expect(popup.locator(".zone-label")).toHaveText("UTC · Asia/Tokyo");
+    await expect(settings.getByLabel("Primary time zone")).toHaveValue("UTC");
+    await expect(settings.getByLabel("Secondary time zone")).toHaveValue(
+      "Asia/Tokyo",
+    );
+    await fullCalendar.close();
     await expect
       .poll(() =>
         popup.evaluate(

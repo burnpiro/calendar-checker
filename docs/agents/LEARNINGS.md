@@ -112,3 +112,9 @@ Keep concise, verified implementation facts here. Include the date and supportin
 
 - Description privacy (2026-11-04): Google `fields` projections must cover list/get/master and mutation responses, including conflict/uncertain-write reads. Remove imported copies from events, edit bases and outbox snapshots; preserve explicit unsynced description patches and their receipts until acknowledgement. Keep omitted and empty descriptions distinct, and never clear Google's unknown description through an unrelated edit. The policy marker commits with cleanup; re-enabling fetches invalidated snapshots even with unchanged cursors. See ADR 0011.
 - Cache month offsets at 0/0 retain the current UTC month; requested views can still retain a three-month browsing slot. These values never disable IndexedDB storage.
+
+## 2026-11-08 · Calendar navigation and native screenshots
+
+- Keep sidebar external links outside checkbox labels; clicking a calendar link must not toggle its visibility. Free/busy intervals have no provider event ID or `htmlLink`: open the selected calendar/day, never encode the synthetic availability key as a Google event. Google web UI links are best-effort navigation, separate from documented Calendar API calls.
+- Swap the stored primary/secondary preference values together, including `device`, rather than pinning the resolved device zone. Verify persistence and propagation across open extension surfaces.
+- Page screenshots omit Chrome's toolbar. Optional marketing native-capture mode uses fictional fixtures in a disposable headed profile and waits for a completion marker; pin the extension through the native Extensions menu and capture its actual time badge. The supporting screenshot shows the popup page in a browser tab, not a composited or AI-generated toolbar. macOS can expose an empty duplicate Chrome for Testing instance; confirm the fixture window before capture and never use the personal browser profile.
