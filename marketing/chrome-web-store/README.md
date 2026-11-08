@@ -24,7 +24,7 @@ Chrome's [image requirements](https://developer.chrome.com/docs/webstore/images)
 
 ## Popup with the real toolbar badge
 
-`popup-toolbar.png` is an additional supporting screenshot captured from a native Chromium window with the popup page displayed in a tab. This allows the real pinned extension icon and its **11:30** time badge to appear together with the calendar. It uses the same fictional fixtures, without image composition or generated UI. Its native browser-frame dimensions are separate from the five store-ready screenshot slots above.
+`popup-toolbar.png` is a genuine capture of the **800 × 600 floating toolbar popup**, opened by clicking the pinned extension icon over the Calendar Checker website. The actual toolbar badge is visible above it (21:35 in this capture). The website backdrop is served from local files and all calendar data is fictional; no image composition or generated toolbar is used. This native browser-frame image is separate from the five store-sized screenshot slots above.
 
 For this capture, run the existing fixture generator in headed mode after building:
 
@@ -32,4 +32,8 @@ For this capture, run the existing fixture generator in headed mode after buildi
 CALENDAR_NATIVE_CAPTURE=1 npx playwright test --config playwright.marketing.config.ts
 ```
 
-After the ready message, pin Calendar Checker using that disposable browser's Extensions menu. Capture the native browser window, then create the ignored file `test-results/marketing/native-capture-done` to let the generator close its temporary profile. The optional wait is bounded. The normal `npm run screenshots` command remains noninteractive.
+The generator adds a fictional meeting thirty minutes ahead of the actual capture time so the native popup and same-day badge agree. It serves the website backdrop locally with other external page traffic blocked. After the ready message, pin Calendar Checker using that disposable browser's Extensions menu, then click its icon to open the actual popup.
+
+The ready JSON contains the isolated browser PID for identifying **only that process's main window**. On macOS, capture the main window with the built-in `screencapture -x -o -lWINDOW_ID PATH`; the default window capture includes attached windows. Do not pass `-a`, which excludes attached windows, and do not capture just the popup window: that omits the toolbar. Obtain the window ID from a PID-filtered CoreGraphics window list rather than capturing the desktop or a personal browser. No browser screen-recording or other extension permissions are added to the app.
+
+After saving the image, create the ignored file `test-results/marketing/native-capture-done` to let the generator close its temporary profile. The optional wait is bounded. The normal `npm run screenshots` command remains noninteractive.

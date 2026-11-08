@@ -449,6 +449,61 @@ test("capture public screenshots using fictional accounts and local event fixtur
     if (nativeCapture) {
       // The native toolbar isn't part of a Playwright page screenshot. Keep
       // this fictional, network-isolated browser available for an OS capture.
+      const nativeAt = new Date().toISOString();
+      const nativeStart = Temporal.Instant.from(nativeAt)
+        .add({ minutes: 30 })
+        .round({ smallestUnit: "minute", roundingMode: "ceil" });
+      const nativeEvent = {
+        ...events.find((event) => event.calendarId === "studio")!,
+        key: eventKey("showcase-work", "studio", "native-toolbar-example"),
+        eventId: "native-toolbar-example",
+        title: "Planning session",
+        allDay: false as const,
+        start: nativeStart.toString(),
+        end: nativeStart.add({ hours: 1 }).toString(),
+        updatedAt: nativeAt,
+      };
+      await worker.evaluate((nativeAt) => {
+        globalThis.Date = new Proxy(Date, {
+          construct(target, args) {
+            return Reflect.construct(target, args.length ? args : [nativeAt]);
+          },
+          get(target, key) {
+            return key === "now"
+              ? () => target.parse(nativeAt)
+              : Reflect.get(target, key);
+          },
+        });
+      }, nativeAt);
+      await page.evaluate(async (event) => {
+        const db = await new Promise<IDBDatabase>((resolve, reject) => {
+          const request = indexedDB.open("calendar-checker-events");
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+        try {
+          await new Promise<void>((resolve, reject) => {
+            const tx = db.transaction(["events", "ranges"], "readwrite");
+            tx.objectStore("events").put(event);
+            const ranges = tx.objectStore("ranges").getAll();
+            ranges.onsuccess = () => {
+              for (const range of ranges.result) {
+                if (
+                  range.accountId === event.accountId &&
+                  range.calendarId === event.calendarId
+                ) {
+                  range.eventKeys.push(event.key);
+                  tx.objectStore("ranges").put(range);
+                }
+              }
+            };
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } finally {
+          db.close();
+        }
+      }, nativeEvent);
       await page.evaluate(() =>
         chrome.runtime.sendMessage({
           namespace: "calendar-checker",
@@ -461,9 +516,35 @@ test("capture public screenshots using fictional accounts and local event fixtur
       await expect
         .poll(() => page.evaluate(() => chrome.action.getBadgeText({})))
         .toMatch(/^\d{1,2}:\d{2}$/);
+      const browserSession = await context.browser()!.newBrowserCDPSession();
+      const { processInfo } = await browserSession.send(
+        "SystemInfo.getProcessInfo",
+      );
+      const browserProcessId = processInfo.find(
+        (process: { type: string }) => process.type === "browser",
+      )?.id;
+      await browserSession.detach();
+      // A real web-page backdrop makes the anchored popup visibly distinct
+      // from displaying popup.html in a browser tab. Fulfill it locally.
+      const siteRoot = resolve("site");
+      await context.route(
+        "https://burnpiro.github.io/calendar-checker/**",
+        async (route) => {
+          const path = decodeURIComponent(
+            new URL(route.request().url()).pathname.slice(
+              "/calendar-checker/".length,
+            ),
+          );
+          const file = resolve(siteRoot, path || "index.html");
+          if (!file.startsWith(siteRoot + "/")) return route.abort();
+          await route.fulfill({ path: file });
+        },
+      );
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto("https://burnpiro.github.io/calendar-checker/");
       await writeFile(
         "test-results/marketing/native-capture-ready.json",
-        JSON.stringify({ profile: root, extensionId: id }),
+        JSON.stringify({ profile: root, extensionId: id, browserProcessId }),
       );
       console.log(
         "Fictional popup and real toolbar time badge ready for native capture.",
