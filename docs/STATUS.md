@@ -2,6 +2,12 @@
 
 Last updated: 2026-11-09.
 
+## Branding verified; event-scope review next · 2026-11-09
+
+The live production Verification Center now confirms branding is **verified and shown to users**, using the new custom calendar homepage and privacy policy. This supersedes the earlier ownership blocker. The submission summary marks `calendar.events` as sensitive/unverified and reports missing scope justification and demo video. Prepare for verification is enabled; final confirmation is disabled until those materials are supplied. The other four declared scopes are not marked sensitive in that summary.
+
+Inspected only the review summary; no form fields, permissions, configuration or submissions were changed. No Search Console property was accessed. Updated `PRODUCTION-GOOGLE-ACCESS.md` with current evidence, a suggested scope explanation and the video requirements. Next concrete task: provide a reviewer-accessible real OAuth/functionality demo and event-scope justification, then submit the data-access review. Validation is live Console inspection plus primary Google documentation; application behavior is unchanged.
+
 ## Store link and v0.6.1 upload package · 2026-11-09
 
 The public Chrome Web Store listing is live at v0.6.0, observed directly. The website’s header, hero and installation buttons now link to that listing, without account/language query parameters. Replaced obsolete manual-install/unavailable-store text with Store installation steps. Privacy/free-use wording and all screenshots are preserved. Website-only commit `ac37e81` is deployed; [Pages deployment 42609567112](https://github.com/burnpiro/calendar-checker/actions/runs/42609567112) succeeded, live HTML matches local SHA-256, and browser inspection confirms all three link destinations. Both desktop/mobile website checks pass with four accessibility scans, resource isolation and no horizontal overflow.

@@ -2,7 +2,17 @@
 
 Last checked: 2026-11-09.
 
-## Live verification diagnosis · 2026-11-09
+## Branding verified and published · 2026-11-09
+
+After the user's domain setup, the live Verification Center explicitly confirms **branding verified and being shown to users**. The preparation summary lists `https://calendar.burnpiro.com/`, its matching `privacy.html` policy and authorized domains `burnpiro.com` and `chromiumapp.org`. This supersedes the earlier GitHub Pages hostname ownership blocker recorded below; hosting remains GitHub Pages.
+
+Data access is still unverified. The submission summary marks **calendar.events** as sensitive/not verified; the other four declared scopes are not marked as requiring review. Preparation is now enabled, but the form reports missing **scope justification** and **demo video**, and Confirm is disabled. Only the summary was inspected; no fields were entered, grants changed or review submitted. No Search Console property was accessed.
+
+Next concrete steps: supply the event-scope explanation in Data Access, add a reviewer-accessible video showing the real production OAuth consent screen in English and the functionality using every requested scope, then submit through Verification Center. Demonstrate each supported OAuth method, calendar selection, event display, creating/editing/deleting a disposable event and shared busy-only availability. Use a dedicated test account/calendar rather than personal event contents; the review video must show the real consent flow, not mocked provider fixtures. Google approval remains external and is not implied by brand verification or Store publication.
+
+Suggested calendar.events justification: Calendar Checker displays events from the Google calendars users choose and lets users explicitly create, edit and delete events in calendars where they have permission. Read-only access cannot support those editing features; owned-calendar-only access cannot cover writable shared calendars. Google's event API is called directly from the extension. Saved calendar data remains in local browser storage; no application backend or analytics receives it.
+
+## Earlier verification diagnosis · 2026-11-09
 
 The user reports uploading the extension to the Web Store and seeing Google's unverified-app message during account connection. Read-only checks with the existing CLI login confirm the production project is ACTIVE and Calendar API is enabled. Both public OAuth clients embedded in the saved production store ZIP belong to that production project's number; this checks the saved artifact, not the bytes of any later upload.
 
@@ -67,10 +77,10 @@ The new production build's manifest/bundle audit and three isolated Chromium pop
 
 ## Remaining work
 
-- Retry branding no earlier than **2026-11-06 15:10 Europe/Warsaw**, after Google's stated 24-hour propagation wait from the successful homepage ownership verification. GitHub Pages acceptance for OAuth domain/branding verification remains unresolved.
-- Preserve the configured production ZIP and keyed unpacked target in ignored `.output/`; the store draft already contains the configured upload.
-- Complete Google's sensitive-scope justification and demonstration-video requirements once branding allows the review.
-- Review store distribution and publisher readiness, then obtain the final submission decision once Google verification is complete. Draft privacy fields, limited-use certifications and reviewer instructions are already saved.
+- Complete the `calendar.events` scope justification and provide the demonstration video, then submit the data-access review. Branding is now verified and published.
+- Preserve the existing production clients/Store identity and locally prepared v0.6.1 Store ZIP; do not replace development configuration or interpret a package update as OAuth approval.
+- Update public documentation/Store links to the new custom hostname when requested. The new branding already uses the custom homepage and policy.
+- Await Google's scope review and address any reviewer questions. No review was submitted by the assistant during this inspection.
 
 Concrete project/client/store identifiers are retained in ignored `config/.env.production-setup`, not public setup instructions. Preserve the current unpacked installation and use the separate production identity for live validation.
 
