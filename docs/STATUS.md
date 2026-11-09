@@ -1,6 +1,12 @@
 # Implementation status
 
-Last updated: 2026-11-08.
+Last updated: 2026-11-09.
+
+## Production OAuth verification diagnosis · 2026-11-09
+
+After the user's reported Web Store upload, read-only gcloud checks confirm the production project is ACTIVE with Calendar API enabled. The saved store ZIP embeds both production OAuth clients. Live Google Auth Platform reports **In production / External**, **1 of 100 users**, branding unverified and sensitive data access unverified. The permissions-review preparation button remains disabled until branding is verified and published. Branding retains its previous homepage-ownership finding for the GitHub Pages URL; no new review attempt was submitted. The warning is consistent with pending OAuth verification, independently of Web Store upload or approval, and the displayed user cap is not exhausted.
+
+The existing HTML URL-prefix proof is distinct from the DNS Domain-property method in Google's current domain guidance. Keep the user's hosting choice and resolve the branding finding before sensitive-scope review; gcloud cannot approve that review. See `PRODUCTION-GOOGLE-ACCESS.md` for evidence and next steps. No app code, Cloud configuration or scopes were changed, and no review was submitted. No Search Console property was accessed. Validation was read-only CLI/Console inspection and saved-archive client inspection; application tests were not rerun for this documentation-only finding.
 
 ## Clearer wording and shared toolbar popup screenshot · 2026-11-08
 

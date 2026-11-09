@@ -1,6 +1,14 @@
 # Production Google access: provisioning and handoff
 
-Last checked: 2026-11-05.
+Last checked: 2026-11-09.
+
+## Live verification diagnosis · 2026-11-09
+
+The user reports uploading the extension to the Web Store and seeing Google's unverified-app message during account connection. Read-only checks with the existing CLI login confirm the production project is ACTIVE and Calendar API is enabled. Both public OAuth clients embedded in the saved production store ZIP belong to that production project's number; this checks the saved artifact, not the bytes of any later upload.
+
+Google Auth Platform's live Audience page reports **In production / External**, **1 user / 100 user cap**, and that verification is required. Verification Center reports branding is not shown and data access is unverified; **Prepare for verification** is disabled until branding is verified and published. Branding's issue panel retains the previous finding that the GitHub Pages homepage is not registered to the owner, with instructions to verify ownership and wait 24 hours. This is the displayed previous-attempt result, not a newly submitted re-verification rejection.
+
+The Nov 5 HTML URL-prefix proof has not resulted in approved OAuth branding. Google's current domain troubleshooting explicitly requests a DNS Domain property rather than a URL-prefix property. Keep the user's GitHub Pages hosting choice; do not assume URL-prefix success satisfies that requirement. Next concrete step: resolve the homepage ownership finding through re-verification or Google's additional-review route as appropriate, then verify/publish branding and submit the Calendar-scope justifications and demo video. There is no supported gcloud command to grant Google's review approval. No configuration was changed or review submitted during this diagnosis. No Search Console property was accessed.
 
 Google OAuth production access and Chrome Web Store publication are separate processes. An enabled Calendar API or production Cloud project is not evidence that an OAuth consent screen, clients, scopes, branding or public access have been approved.
 
