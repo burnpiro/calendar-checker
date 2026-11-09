@@ -2,6 +2,12 @@
 
 Release candidate: **v0.6.0**, 2026-11-03. Local verification and packaging are implemented. The user reported completing prepublication checks on 2026-11-05; see the acceptance note below. Google OAuth production configuration and Chrome Web Store submission are separate remaining steps.
 
+## Chrome Web Store update · v0.6.1
+
+The public listing was observed at v0.6.0 on 2026-11-09. The next upload uses **v0.6.1** and the existing Store item identity. Upload the generated **ZIP**, not a locally signed CRX: the Web Store creates the signed installation package. The upload manifest omits `key`, while the separate audited/tested unpacked Store-identity build retains the Store public key for stable OAuth redirects. Never replace the development key or `.env.local` when producing this target.
+
+The upload archive, checksum, file inventory and validation handoff are kept under ignored `.output/releases/0.6.1-store/`. `manifest.json` is at the archive root. The archive must match the audited unpacked build byte for byte except for removal of `manifest.key`. Both OAuth clients must be the saved production clients. No credentials, source fixtures, accounts or offline database are packaged. A newer upload does not complete Google's separate OAuth verification.
+
 ## Build and install
 
 For an existing unpacked installation, keep its original folder and extension key. Run `npm run build`, then reload Calendar Checker at `chrome://extensions`. Do not uninstall it to upgrade: uninstalling removes local accounts, cached events, sounds and unsynced work.
