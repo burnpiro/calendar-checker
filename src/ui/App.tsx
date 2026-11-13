@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AppError } from "../shared/errors";
 import {
   needsReconnect,
@@ -18,6 +18,7 @@ import {
   useAutoSavePreferences,
 } from "./use-auto-save-preferences";
 import { numericPreference } from "./preference-autosave";
+import { GoogleAccessDisclosure } from "./GoogleAccessDisclosure";
 import "./styles.css";
 import "./settings.css";
 
@@ -126,7 +127,7 @@ function AccountCard({
           <button
             className="button primary"
             disabled={busy || !account.enabled}
-            title="Approve read-only event access for this account"
+            title="Review Google calendar event access for this account"
             onClick={() =>
               void run(
                 { type: "RECONNECT", accountId: account.id },
@@ -274,10 +275,37 @@ export function App({ compact = false }: { compact?: boolean }) {
     notice,
     report,
     progress,
-    run,
+    run: execute,
     setError,
     setNotice,
   } = useExtensionState();
+  type AuthorizationRequest = {
+    command: Extract<Command, { type: "CONNECT" | "RECONNECT" }>;
+    success?: string;
+  };
+  const [authorization, setAuthorization] = useState<AuthorizationRequest>();
+  const pendingAuthorization = useRef<AuthorizationRequest | undefined>(
+    undefined,
+  );
+  const run = (command: Command, success?: string): Promise<void> => {
+    if (command.type === "CONNECT" || command.type === "RECONNECT") {
+      const request = { command, success };
+      pendingAuthorization.current = request;
+      setAuthorization(request);
+      return Promise.resolve();
+    }
+    return execute(command, success);
+  };
+  const cancelAuthorization = () => {
+    pendingAuthorization.current = undefined;
+    setAuthorization(undefined);
+  };
+  const continueAuthorization = () => {
+    const request = pendingAuthorization.current;
+    // Consume before sending so repeated clicks cannot authorize twice.
+    cancelAuthorization();
+    if (request) void execute(request.command, request.success);
+  };
   useTheme(state?.settings.theme);
   const [, setClock] = useState(0);
   useEffect(() => {
@@ -577,6 +605,20 @@ export function App({ compact = false }: { compact?: boolean }) {
           </div>
         )}
       </main>
+      <GoogleAccessDisclosure
+        open={Boolean(authorization)}
+        accountEmail={
+          authorization?.command.type === "RECONNECT"
+            ? state?.accounts.find(
+                (account) =>
+                  authorization.command.type === "RECONNECT" &&
+                  account.id === authorization.command.accountId,
+              )?.email
+            : undefined
+        }
+        onCancel={cancelAuthorization}
+        onContinue={continueAuthorization}
+      />
     </div>
   );
 }

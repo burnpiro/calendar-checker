@@ -17,6 +17,7 @@ import {
   type Store,
 } from "../../src/shared/model";
 import { browserFetch } from "../../src/background/google";
+import AxeBuilder from "@axe-core/playwright";
 import { eventSchema, eventKey } from "../../src/calendar/model";
 
 async function openWeekLayout(page: import("@playwright/test").Page) {
@@ -676,6 +677,9 @@ test("bundled worker syncs Google fixtures, updates instances and retains them a
     await settings
       .getByRole("button", { name: "+ Add Google account", exact: true })
       .click();
+    await settings
+      .getByRole("button", { name: "Continue to Google", exact: true })
+      .click();
     await expect(
       settings.locator("article").filter({ hasText: "fixture@example.test" }),
     ).toBeVisible();
@@ -861,7 +865,7 @@ test("bundled worker syncs Google fixtures, updates instances and retains them a
   }
 });
 
-test("explicit Google chooser adds a second account without replacing the native account or reporting duplicates as success", async () => {
+test("Google disclosure gates account addition and native/web reconnect without replacing identities", async () => {
   const profile = await mkdtemp(join(tmpdir(), "calendar-account-chooser-"));
   let active: BrowserContext | undefined;
   try {
@@ -874,11 +878,20 @@ test("explicit Google chooser adds a second account without replacing the native
         prompt: string | null;
         hint: string | null;
       }> = [];
+      const nativeCalls: Array<{ interactive: boolean; accountId?: string }> =
+        [];
       (globalThis as unknown as { chooserCalls: typeof calls }).chooserCalls =
         calls;
+      (
+        globalThis as unknown as { nativeCalls: typeof nativeCalls }
+      ).nativeCalls = nativeCalls;
       chrome.identity.getAuthToken = (async (
         request: chrome.identity.TokenDetails,
       ) => {
+        nativeCalls.push({
+          interactive: request.interactive === true,
+          accountId: request.account?.id,
+        });
         if (request.account?.id !== "fixture-native")
           throw new Error("Unexpected native identity");
         return { token: "native-fixture-token", grantedScopes: request.scopes };
@@ -962,8 +975,107 @@ test("explicit Google chooser adds a second account without replacing the native
     await expect(
       page.locator("article").filter({ hasText: "native@example.test" }),
     ).toBeVisible();
+    const interactiveCalls = () =>
+      worker.evaluate(() => {
+        const fixture = globalThis as unknown as {
+          chooserCalls: Array<{ interactive: boolean }>;
+          nativeCalls: Array<{ interactive: boolean }>;
+        };
+        return [...fixture.chooserCalls, ...fixture.nativeCalls].filter(
+          (call) => call.interactive,
+        ).length;
+      });
+    const addAccount = page.getByRole("button", {
+      name: "+ Add Google account",
+      exact: true,
+    });
+    await page.setViewportSize({ width: 800, height: 600 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await addAccount.click();
+    const disclosure = page.getByRole("dialog", {
+      name: "Before you connect to Google",
+    });
+    await expect(disclosure).toBeVisible();
+    await expect(disclosure).toContainText(
+      "Descriptions are included by default",
+    );
+    await expect(disclosure.getByRole("link")).toHaveAttribute(
+      "href",
+      "https://calendar.burnpiro.com/privacy.html",
+    );
+    expect(await interactiveCalls()).toBe(0);
+    await expect(page.locator("article")).toHaveCount(1);
+    for (const theme of ["light", "dark"]) {
+      await page.evaluate(
+        (theme) =>
+          chrome.runtime.sendMessage({
+            namespace: "calendar-checker",
+            command: { type: "UPDATE_SETTINGS", settings: { theme } },
+          }),
+        theme,
+      );
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      const bounds = await disclosure.boundingBox();
+      expect(bounds!.x).toBeGreaterThanOrEqual(0);
+      expect(bounds!.y).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(800);
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(600);
+      expect(
+        (
+          await new AxeBuilder({ page })
+            .include('[role="dialog"]')
+            .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+            .analyze()
+        ).violations,
+      ).toEqual([]);
+      await page.screenshot({
+        path: `test-results/google-access-${theme}.png`,
+      });
+    }
+    await disclosure
+      .getByRole("button", { name: "Cancel", exact: true })
+      .click();
+    await expect(disclosure).not.toBeVisible();
+    await expect(addAccount).toBeFocused();
+    expect(await interactiveCalls()).toBe(0);
+    await addAccount.click();
+    await page.keyboard.press("Escape");
+    await expect(disclosure).not.toBeVisible();
+    expect(await interactiveCalls()).toBe(0);
+    const nativeAccount = page
+      .locator("article")
+      .filter({ hasText: "native@example.test" });
+    await nativeAccount
+      .getByRole("button", { name: "Reconnect", exact: true })
+      .click();
+    await expect(disclosure).toContainText("Reconnecting native@example.test");
+    expect(await interactiveCalls()).toBe(0);
+    await disclosure
+      .getByRole("button", { name: "Cancel", exact: true })
+      .click();
+    await nativeAccount
+      .getByRole("button", { name: "Reconnect", exact: true })
+      .click();
+    await disclosure
+      .getByRole("button", { name: "Continue to Google" })
+      .click();
+    await expect(page.getByRole("status")).toContainText(
+      "Event access approved",
+    );
+    expect(
+      await worker.evaluate(() =>
+        (
+          globalThis as unknown as {
+            nativeCalls: Array<{ interactive: boolean; accountId?: string }>;
+          }
+        ).nativeCalls.filter((call) => call.interactive),
+      ),
+    ).toEqual([{ interactive: true, accountId: "fixture-native" }]);
     await page
       .getByRole("button", { name: "+ Add Google account", exact: true })
+      .click();
+    await disclosure
+      .getByRole("button", { name: "Continue to Google" })
       .click();
     await expect(page.getByRole("status")).toContainText("Account connected");
     await expect(page.locator("article")).toHaveCount(2);
@@ -997,12 +1109,42 @@ test("explicit Google chooser adds a second account without replacing the native
         STORAGE_KEY,
       );
     const before = storeSchema.parse(await read()).accounts;
+    const interactiveBefore = await interactiveCalls();
+    await page.evaluate(async (key) => {
+      const store = (await chrome.storage.local.get(key))[key] as Store;
+      const account = store.accounts.find(
+        (account) => account.id === "fixture-web",
+      );
+      if (!account) throw new Error("Missing web fixture account");
+      account.status = "reconnect";
+      await chrome.storage.local.set({ [key]: store });
+    }, STORAGE_KEY);
+    const webAccount = page
+      .locator("article")
+      .filter({ hasText: "web@example.test" });
+    await webAccount
+      .getByRole("button", { name: "Reconnect", exact: true })
+      .click();
+    await expect(disclosure).toContainText("Reconnecting web@example.test");
+    expect(await interactiveCalls()).toBe(interactiveBefore);
+    await disclosure
+      .getByRole("button", { name: "Continue to Google" })
+      .click();
+    await expect(page.getByRole("status")).toContainText("Account reconnected");
+    expect(await interactiveCalls()).toBe(interactiveBefore + 1);
+    expect(storeSchema.parse(await read()).accounts.map((a) => a.id)).toEqual(
+      before.map((a) => a.id),
+    );
+    const beforeDuplicate = storeSchema.parse(await read()).accounts;
     await page
       .getByRole("button", { name: "+ Add Google account", exact: true })
       .click();
+    await disclosure
+      .getByRole("button", { name: "Continue to Google" })
+      .click();
     await expect(page.getByRole("alert")).toContainText("already connected");
     await expect(page.locator(".banner.success")).toHaveCount(0);
-    expect(storeSchema.parse(await read()).accounts).toEqual(before);
+    expect(storeSchema.parse(await read()).accounts).toEqual(beforeDuplicate);
     const calls = await worker.evaluate(
       () =>
         (

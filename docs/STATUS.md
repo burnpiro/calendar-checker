@@ -1,6 +1,16 @@
 # Implementation status
 
-Last updated: 2026-11-09.
+Last updated: 2026-11-14.
+
+## Google disclosure and Limited Use improvements · 2026-11-14
+
+Published the requested Google data-use explanation near website installation and an explicit Limited Use compliance statement in the privacy policy, linked to Google's policies. The policy now expressly excludes AI/model training, third-party AI services, advertising, analytics, data sales and credit/lending use, with the updated date. Website-only commit `eb1d1c8` deployed successfully in [Pages run 43525228900](https://github.com/burnpiro/calendar-checker/actions/runs/43525228900). All three changed files served from the custom domain return HTTPS 200 and match local SHA-256 hashes. Live browser inspection confirms the statement and disclosure, and screenshots were saved outside Git.
+
+Locally implemented a reusable pre-authorization Radix dialog for Add account and both Reconnect paths. Continue sends the original account-pinned command once; Cancel/Escape send no interactive request and restore focus. The dialog explains accessed data, purposes, local offline storage/descriptions, direct Google transfers and deletion/revocation, with a privacy-policy link. Noninteractive checks, worker auth/scopes, token ownership, preferences and sync/storage behavior are unchanged. No persistent acknowledgement is added. A full-suite contrast finding on today's dark-mode date badge was fixed through the installed FullCalendar public primary-foreground variable, paired with the existing on-accent token; no hashed selector is used.
+
+Validation: `npm run check` passes with 248 unit/adapter tests, strict TypeScript, formatting, build, three release-auditor tests and bundle audit. All **22 isolated Chromium extension tests** pass, including expanded real-worker coverage for cancelled/confirmed connection, pinned native/web reconnect, duplicate-account preservation, 800×600 dialog bounds, focus restoration and light/dark dialog accessibility. Both desktop/mobile website checks pass, including four accessibility scans and resource isolation. The initial typecheck caught and corrected a test-fixture storage type; the first full browser run caught the date-badge contrast issue, and the final complete runs pass. Dialog screenshots in both themes were visually inspected. These fixtures do not constitute live Google verification or OS acceptance.
+
+Only the website and its status note were published. The new extension dialog is built/committed locally and is not yet in the public Store package; no new package, OAuth configuration, reviewer email or review submission was sent. Next concrete task: prepare a version-incremented production Store package with the dialog, upload it when requested, and record/update the verification video before confirming the checklist to Google.
 
 ## Branding verified; event-scope review next · 2026-11-09
 

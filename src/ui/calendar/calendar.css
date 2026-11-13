@@ -526,6 +526,7 @@
 }
 .calendar-viewport [data-color-scheme] {
   --fc-forma-primary: var(--accent);
+  --fc-forma-primary-foreground: var(--on-accent);
   --fc-forma-primary-over: var(--accent);
   --fc-forma-primary-down: var(--accent);
   --fc-forma-background: var(--card);
