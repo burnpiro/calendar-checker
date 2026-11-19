@@ -26,7 +26,7 @@
     <main class="privacy-page wrap" id="main">
       <p class="eyebrow">Your day stays yours</p>
       <h1>Privacy policy</h1>
-      <p class="date">Last updated November 14, 2026</p>
+      <p class="date">Last updated November 19, 2026</p>
       <div class="privacy-summary">
         <p><strong>Privacy first. 100% free.</strong></p>
         <p>
@@ -87,6 +87,52 @@
         your Google password. Chrome manages some sign-in access. Other
         temporary access is held in memory rather than saved with your calendar
         data. Google's and Chrome's own account handling follows their policies.
+      </p>
+
+      <h2 id="data-protection">How is my data protected?</h2>
+      <p>
+        Calendar Checker uses the following safeguards to protect Google account
+        and calendar information:
+      </p>
+      <ul>
+        <li>
+          <strong>Encrypted connections:</strong> Google sign-in and Calendar
+          API communications use HTTPS, which encrypts data while it travels
+          between your browser and Google.
+        </li>
+        <li>
+          <strong>Local browser isolation:</strong> Saved calendar information
+          stays in the extension's storage within your Chrome profile. Chrome's
+          extension and origin isolation restrict access from ordinary websites.
+          Account and preference storage is restricted to trusted extension
+          contexts.
+        </li>
+        <li>
+          <strong>Protected sign-in information:</strong> Google handles your
+          password; Calendar Checker does not collect or store it. Temporary
+          access tokens used by the account chooser remain in the extension's
+          background memory rather than being saved in the calendar database.
+          Native Chrome authorization is managed by Chrome.
+        </li>
+        <li>
+          <strong>Restricted application access:</strong> Background commands
+          are accepted only from Calendar Checker's own extension pages and are
+          validated before processing. The extension bundles its executable code
+          and uses a restrictive Content Security Policy to limit executable
+          scripts and network connections.
+        </li>
+        <li>
+          <strong>Less sensitive data when you choose:</strong> You can exclude
+          event descriptions from offline storage and remove saved account data
+          through the extension, as explained below.
+        </li>
+      </ul>
+      <p>
+        Calendar Checker does not add its own encryption layer to the offline
+        calendar database. Protection of stored data depends on Chrome's
+        isolation, your device's access controls and any device-level disk
+        encryption you enable. I do not receive or store your calendar data on
+        an application server.
       </p>
 
       <h2 id="google-data-use">Google data and Limited Use</h2>

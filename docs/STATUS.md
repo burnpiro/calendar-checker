@@ -1,6 +1,12 @@
 # Implementation status
 
-Last updated: 2026-11-14.
+Last updated: 2026-11-19.
+
+## Sensitive-data protection disclosures · 2026-11-19
+
+Added the approved “How is my data protected?” section at `privacy.html#data-protection`, before Limited Use, and updated the policy date. It describes existing HTTPS communications, local Chrome extension/origin isolation, trusted-context storage restrictions, Google-managed passwords/native authorization, memory-only account-chooser tokens, validated extension-only background commands, bundled executable code/restrictive CSP and description minimization/removal controls. It explicitly states that the app adds no encryption layer to the offline database; device/profile controls and optional device disk encryption protect stored data. No broader encryption claim or new data-handling behavior is introduced.
+
+Validation: `npm run check` passes with 248 unit/adapter tests, TypeScript, formatting, build, three release-auditor tests and bundle audit. Both desktop/mobile website checks pass, including four accessibility scans, layout/gallery/keyboard behavior and resource isolation. Source mechanisms were checked against the worker sender/storage guards, Google transport and auth implementations. This publication is limited to the privacy page and this status note. Google review has not been resubmitted and no reviewer email has been sent. Deployment evidence follows once complete.
 
 ## Google data disclosure and Limited Use statement · 2026-11-14
 
