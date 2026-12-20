@@ -2,13 +2,13 @@
 
 Last updated: 2026-12-20.
 
-## Production Store update candidate · 2026-12-20
+## Production Store update submitted · 2026-12-20
 
-The developer reported approval after the privacy policy update. The Chrome Web Store Developer Dashboard shows v0.6.1 published with unlisted distribution. Its installed copy opens the production Google account chooser. A completed personal-account login and sync have yet to be verified.
+The developer reported approval after the privacy policy update. The Chrome Web Store Developer Dashboard shows v0.6.1 published with unlisted distribution. The Store-installed copy connected one personal account using production Google authorization. It loaded the calendar list, and a manual sync finished with no queued event changes. No account identifiers or calendar contents were recorded.
 
 The v0.6.2 source includes the in-product Google access explanation, calendar shortcuts, quick time-zone switching, refreshed fictional screenshots and current Store installation links. The candidate uses the existing Store identity and matches v0.6.1's OAuth clients, scopes, permissions and CSP. The release archive contains 25 audited files. Its only content difference from the tested unpacked build is removal of the manifest key for Store upload.
 
-Validation passed with 248 unit/adapter tests, 3 release auditor tests, 22 isolated Chromium extension tests and both desktop/mobile site checks. The production Store archive remains local pending submission. Next step: finish the personal-account check and submit the update on the existing Store item.
+Validation passed with 248 unit/adapter tests, 3 release auditor tests, 22 isolated Chromium extension tests and both desktop/mobile site checks. The [source and installation docs](https://github.com/burnpiro/calendar-checker/commit/62846e63ce4f6e89fc58f1a2ad16605bdde48f30) are on GitHub, and [GitHub Pages deployed successfully](https://github.com/burnpiro/calendar-checker/actions/runs/50568198614). The live homepage, privacy policy and updated week screenshot match the deployed files. The Store dashboard accepted the v0.6.2 upload and confirmed submission for review, with automatic publication selected after approval. The existing unlisted distribution applies. Next step: verify the Store lists v0.6.2 after review.
 
 ## Sensitive-data protection disclosures · 2026-11-19
 

@@ -4,9 +4,9 @@ Last checked: 2026-12-20.
 
 ## Production release status · 2026-12-20
 
-The developer reported approval after the privacy policy update. The public Chrome Web Store listing serves v0.6.1. The Store-installed copy opened Google's account chooser for Calendar Checker using the production client and redirect. The live personal-account sync still needs confirmation. This observation does not establish a fresh consent grant or test accounts outside the developer's access.
+The developer reported approval after the privacy policy update. The Chrome Web Store listing served v0.6.1 at the time of the check. The Store-installed copy connected a personal Google account using the production client and redirect. Calendar listing and a manually requested sync succeeded. This was a one-account check with the developer's own account.
 
-The v0.6.2 candidate retains the same Store identity, OAuth clients, scopes and Chrome permissions as v0.6.1. The remaining publication step uses the existing Store item. The entries below document earlier setup and review milestones.
+The v0.6.2 submission retains the same Store identity, OAuth clients, scopes and Chrome permissions as v0.6.1. The Store dashboard confirmed submission on the existing item with automatic publication selected after review. The entries below document earlier setup and review milestones.
 
 ## Branding verified and published · 2026-11-09
 
