@@ -25,3 +25,6 @@ application_default_credentials.json
 
 # Generated from the repository license by prebuild/prezip.
 public/LICENSE.txt
+
+# Private, reusable development and review retrospective.
+/EXTENSION-DEVELOPMENT-AND-PUBLISHING-GUIDE.local.md

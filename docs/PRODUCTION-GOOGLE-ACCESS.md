@@ -1,6 +1,30 @@
 # Production Google access: provisioning and handoff
 
-Last checked: 2026-11-05.
+Last checked: 2026-12-20.
+
+## Production release status · 2026-12-20
+
+The developer reported approval after the privacy policy update. The public Chrome Web Store listing serves v0.6.1. The Store-installed copy opened Google's account chooser for Calendar Checker using the production client and redirect. The live personal-account sync still needs confirmation. This observation does not establish a fresh consent grant or test accounts outside the developer's access.
+
+The v0.6.2 candidate retains the same Store identity, OAuth clients, scopes and Chrome permissions as v0.6.1. The remaining publication step uses the existing Store item. The entries below document earlier setup and review milestones.
+
+## Branding verified and published · 2026-11-09
+
+After the user's domain setup, the live Verification Center explicitly confirms **branding verified and being shown to users**. The preparation summary lists `https://calendar.burnpiro.com/`, its matching `privacy.html` policy and authorized domains `burnpiro.com` and `chromiumapp.org`. This supersedes the earlier GitHub Pages hostname ownership blocker recorded below; hosting remains GitHub Pages.
+
+Data access is still unverified. The submission summary marks **calendar.events** as sensitive/not verified; the other four declared scopes are not marked as requiring review. Preparation is now enabled, but the form reports missing **scope justification** and **demo video**, and Confirm is disabled. Only the summary was inspected; no fields were entered, grants changed or review submitted. No Search Console property was accessed.
+
+Next concrete steps: supply the event-scope explanation in Data Access, add a reviewer-accessible video showing the real production OAuth consent screen in English and the functionality using every requested scope, then submit through Verification Center. Demonstrate each supported OAuth method, calendar selection, event display, creating/editing/deleting a disposable event and shared busy-only availability. Use a dedicated test account/calendar rather than personal event contents; the review video must show the real consent flow, not mocked provider fixtures. Google approval remains external and is not implied by brand verification or Store publication.
+
+Suggested calendar.events justification: Calendar Checker displays events from the Google calendars users choose and lets users explicitly create, edit and delete events in calendars where they have permission. Read-only access cannot support those editing features; owned-calendar-only access cannot cover writable shared calendars. Google's event API is called directly from the extension. Saved calendar data remains in local browser storage; no application backend or analytics receives it.
+
+## Earlier verification diagnosis · 2026-11-09
+
+The user reports uploading the extension to the Web Store and seeing Google's unverified-app message during account connection. Read-only checks with the existing CLI login confirm the production project is ACTIVE and Calendar API is enabled. Both public OAuth clients embedded in the saved production store ZIP belong to that production project's number; this checks the saved artifact, not the bytes of any later upload.
+
+Google Auth Platform's live Audience page reports **In production / External**, **1 user / 100 user cap**, and that verification is required. Verification Center reports branding is not shown and data access is unverified; **Prepare for verification** is disabled until branding is verified and published. Branding's issue panel retains the previous finding that the GitHub Pages homepage is not registered to the owner, with instructions to verify ownership and wait 24 hours. This is the displayed previous-attempt result, not a newly submitted re-verification rejection.
+
+The Nov 5 HTML URL-prefix proof has not resulted in approved OAuth branding. Google's current domain troubleshooting explicitly requests a DNS Domain property rather than a URL-prefix property. Keep the user's GitHub Pages hosting choice; do not assume URL-prefix success satisfies that requirement. Next concrete step: resolve the homepage ownership finding through re-verification or Google's additional-review route as appropriate, then verify/publish branding and submit the Calendar-scope justifications and demo video. There is no supported gcloud command to grant Google's review approval. No configuration was changed or review submitted during this diagnosis. No Search Console property was accessed.
 
 Google OAuth production access and Chrome Web Store publication are separate processes. An enabled Calendar API or production Cloud project is not evidence that an OAuth consent screen, clients, scopes, branding or public access have been approved.
 
@@ -57,12 +81,12 @@ The store draft has the public description, category/language, icon, five fictio
 
 The new production build's manifest/bundle audit and three isolated Chromium popup/restart/chooser regressions pass. ZIP validation permits only omission of `manifest.key` from the tested build and compares all other bytes. The configured archive and keyed unpacked target are ignored local artifacts; see the local release handoff for checksums and identity. Live production OAuth and store review are separate remaining gates.
 
-## Remaining work
+## Historical handoff from the November 9 review check
 
-- Retry branding no earlier than **2026-11-06 15:10 Europe/Warsaw**, after Google's stated 24-hour propagation wait from the successful homepage ownership verification. GitHub Pages acceptance for OAuth domain/branding verification remains unresolved.
-- Preserve the configured production ZIP and keyed unpacked target in ignored `.output/`; the store draft already contains the configured upload.
-- Complete Google's sensitive-scope justification and demonstration-video requirements once branding allows the review.
-- Review store distribution and publisher readiness, then obtain the final submission decision once Google verification is complete. Draft privacy fields, limited-use certifications and reviewer instructions are already saved.
+- Complete the `calendar.events` scope justification and provide the demonstration video, then submit the data-access review. Branding is now verified and published.
+- Preserve the existing production clients/Store identity and locally prepared v0.6.1 Store ZIP; do not replace development configuration or interpret a package update as OAuth approval.
+- Update public documentation/Store links to the new custom hostname when requested. The new branding already uses the custom homepage and policy.
+- Await Google's scope review and address any reviewer questions. No review was submitted by the assistant during this inspection.
 
 Concrete project/client/store identifiers are retained in ignored `config/.env.production-setup`, not public setup instructions. Preserve the current unpacked installation and use the separate production identity for live validation.
 

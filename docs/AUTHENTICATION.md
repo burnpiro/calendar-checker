@@ -1,5 +1,11 @@
 # Authentication design
 
+## Disclosure before interactive authorization
+
+Add Google account and both account-card Reconnect paths first open a shared Radix dialog explaining identity/email, calendar/event/availability data, user-requested editing and reminders, local offline copies (including descriptions by default), direct Google requests and deletion/revocation choices. It links the custom-domain privacy policy. Only **Continue to Google** sends the original CONNECT/RECONNECT command; cancellation and Escape discard the pending UI request. A ref consumes confirmation before dispatch so repeated clicks cannot send it twice. The disclosure is shown on each interactive request and no acknowledgement is persisted.
+
+Account-specific commands retain their original account ID and native/web method. Silent CHECK, startup/alarms and ordinary sync are unchanged and never open this disclosure. Worker authorization, scope/identity validation and credential ownership are unchanged. The website also displays a matching explanation near installation and an explicit Google Limited Use statement in its privacy policy. Website publication alone cannot update the installed extension; the new dialog needs a separate Store release.
+
 ## Native adapter for existing accounts
 
 The native adapter uses `chrome.identity.getAuthToken` with a Chrome Extension OAuth client. Chrome manages token expiration and renewal. No refresh token or client secret is handled by this app.

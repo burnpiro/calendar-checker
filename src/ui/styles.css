@@ -213,6 +213,60 @@ main {
   border-radius: 12px;
   margin-bottom: 32px;
 }
+.google-access-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #17192780;
+}
+.google-access-dialog {
+  position: fixed;
+  z-index: 51;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(570px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 20px 70px #19172940;
+  overflow-wrap: anywhere;
+}
+.google-access-dialog h2 {
+  margin: 8px 0;
+}
+.google-access-dialog p,
+.google-access-dialog li,
+.google-access-dialog > a {
+  font-size: 13px;
+}
+.google-access-dialog ul {
+  padding-left: 20px;
+  margin: 16px 0;
+}
+.google-access-dialog li + li {
+  margin-top: 10px;
+}
+.google-access-dialog > a {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent);
+}
+.google-access-account {
+  margin-top: 8px;
+  font-weight: 600;
+}
+.google-access-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
 .setup-card h2 {
   margin-bottom: 9px;
 }

@@ -3,6 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { CalendarDays, Clock3, MapPin, UserRound, X } from "lucide-react";
 import { EVENT_TYPE_NAMES, type CalendarEvent } from "../../calendar/model";
 import { eventWhen } from "../../calendar/presentation";
+import { eventGoogleCalendarLink } from "../../calendar/google-calendar-links";
 import type { Settings } from "../../shared/preferences";
 
 export function EventDetails({
@@ -27,6 +28,9 @@ export function EventDetails({
   preparing?: boolean;
 }) {
   const dialogFocus = useDialogFocus();
+  const googleCalendarUrl = event
+    ? eventGoogleCalendarLink(event, timeZone)
+    : undefined;
   return (
     <Dialog.Root
       open={Boolean(event)}
@@ -186,15 +190,17 @@ export function EventDetails({
                   non-writable events can be managed in Google Calendar.
                 </p>
               )}
-              {(event.htmlLink || event.meetingLink) && (
+              {(googleCalendarUrl || event.meetingLink) && (
                 <div className="event-links">
-                  {event.htmlLink && (
+                  {googleCalendarUrl && (
                     <a
-                      href={event.htmlLink}
+                      href={googleCalendarUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Open in Google Calendar ↗
+                      {event.availabilityOnly
+                        ? "View busy time in Google Calendar ↗"
+                        : "Open in Google Calendar ↗"}
                     </a>
                   )}
                   {event.meetingLink && (

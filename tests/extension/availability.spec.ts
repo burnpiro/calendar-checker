@@ -170,8 +170,53 @@ test("busy-only calendars sync through freeBusy, render read-only blocks and sur
     await expect(
       dialog.getByRole("button", { name: "Edit event", exact: true }),
     ).toHaveCount(0);
+    const busyLink = dialog.getByRole("link", {
+      name: "View busy time in Google Calendar ↗",
+      exact: true,
+    });
+    const busyUrl = new URL((await busyLink.getAttribute("href"))!);
+    expect(busyUrl.pathname).toBe(
+      `/calendar/r/day/${date.split("-").map(Number).join("/")}`,
+    );
+    expect(busyUrl.searchParams.get("authuser")).toBe(
+      "availability@example.test",
+    );
+    expect(busyUrl.searchParams.get("cid")).toBe("shared-calendar");
     await popup.screenshot({ path: "test-results/freebusy-details.png" });
     await popup.getByRole("button", { name: "Close event details" }).click();
+    await popup
+      .getByRole("button", { name: "Open sidebar", exact: true })
+      .click();
+    const sidebar = popup.getByRole("complementary");
+    const visibility = sidebar.getByRole("checkbox", {
+      name: "Shared availability",
+      exact: true,
+    });
+    await expect(visibility).toBeChecked();
+    const calendarLink = sidebar.getByRole("link", {
+      name: "Open Shared availability in Google Calendar (availability@example.test)",
+      exact: true,
+    });
+    await context.route("https://calendar.google.com/**", (route) =>
+      route.fulfill({
+        contentType: "text/plain",
+        body: "Google Calendar navigation fixture",
+      }),
+    );
+    const openedPromise = popup.waitForEvent("popup");
+    await calendarLink.click();
+    const opened = await openedPromise;
+    await opened.waitForLoadState();
+    const calendarUrl = new URL(opened.url());
+    expect(calendarUrl.searchParams.get("cid")).toBe("shared-calendar");
+    expect(calendarUrl.searchParams.get("authuser")).toBe(
+      "availability@example.test",
+    );
+    await opened.close();
+    await expect(visibility).toBeChecked();
+    await popup
+      .getByRole("button", { name: "Close sidebar", exact: true })
+      .click();
     await popup.getByRole("button", { name: "Week", exact: true }).click();
     await expect(block).toHaveCount(1);
     await popup.screenshot({ path: "test-results/freebusy-week.png" });

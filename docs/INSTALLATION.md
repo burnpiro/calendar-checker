@@ -1,8 +1,18 @@
-# Try Calendar Checker
+# Install Calendar Checker
 
 **Privacy first. 100% free. No subscriptions. No hidden costs.**
 
-Calendar Checker is in early access and isn't in the Chrome Web Store yet. This version needs manual installation and a one-time Google setup. You can use your existing Google calendars; there is no separate Calendar Checker account to create.
+## Install from the Chrome Web Store
+
+1. Open [Calendar Checker in the Chrome Web Store](https://chromewebstore.google.com/detail/calendar-checker/kodmjboaehcphachdnphgggkcmmfhibg) and select **Add to Chrome**.
+2. Pin it from Chrome's Extensions menu and open **Settings**.
+3. Choose **Add Google account**, select the account you want to use, and approve access. Repeat for any additional accounts.
+
+Use your existing Google account. The Store build comes configured for Google sign-in.
+
+## Build from source
+
+The remaining steps are for an unpacked installation with your own Google OAuth registration.
 
 ## What you'll need
 

@@ -20,7 +20,7 @@ Before each later push, inspect staged changes and reachable history for secrets
 
 The Pages workflow uploads **only `site/`**. It never uploads the working directory, `.env.local`, `.output/` or test artifacts. It uses commit-pinned official GitHub Actions and scoped deployment permissions. Pushes to `main` that change the site or its workflow deploy it; other source-only pushes do not trigger a site deployment. Manual dispatch is also available.
 
-GitHub repository Settings → Pages → Source is configured as **GitHub Actions**. The project URL is `https://burnpiro.github.io/calendar-checker/`. Repository and website publication status/evidence belongs in `STATUS.md`.
+GitHub repository Settings → Pages → Source is configured as **GitHub Actions**. The custom domain is [calendar.burnpiro.com](https://calendar.burnpiro.com/). Repository and website publication status/evidence belongs in `STATUS.md`.
 
 ## Screenshots and verification
 
@@ -34,4 +34,4 @@ python3 -m http.server 4173 --directory site
 
 Run `npm run test:site` for desktop/mobile layout, image gallery, keyboard/dialog focus, accessibility and resource-isolation checks. It starts its own loopback server and requires Python 3 and Playwright Chromium. It does not use a personal browser profile or Google credentials. Continue running `npm run check` and the isolated extension suite when extension/build behavior changes.
 
-The initial public repository contains source and screenshot assets, not preconfigured binaries. Each installer registers their own Google OAuth clients; a Google Cloud project authorizes API access without hosting the application or calendar data.
+GitHub contains source and screenshot assets. The [Chrome Web Store build](https://chromewebstore.google.com/detail/calendar-checker/kodmjboaehcphachdnphgggkcmmfhibg) comes with the production OAuth configuration. Developers who build from source register their own OAuth clients. The Google Cloud project authorizes API access, while the extension stores its local copy in Chrome.

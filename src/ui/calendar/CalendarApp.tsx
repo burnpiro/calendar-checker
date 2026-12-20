@@ -35,6 +35,7 @@ import interactionPlugin from "@fullcalendar/react/interaction";
 import themePlugin from "@fullcalendar/react/themes/forma";
 import {
   CalendarDays,
+  ArrowRightLeft,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -50,6 +51,7 @@ import {
 } from "lucide-react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Temporal } from "temporal-polyfill";
+import { googleCalendarLink } from "../../calendar/google-calendar-links";
 import { getCalendarDatabase } from "../../calendar/database";
 import {
   EVENT_TYPES,
@@ -455,6 +457,7 @@ function CalendarBody({
     .map((account, index) => ({
       account,
       calendars: account.calendars.map((item) => ({
+        id: item.id,
         key: calendarKey(account.id, item.id),
         name: item.summary,
         color:
@@ -520,31 +523,43 @@ function CalendarBody({
                     {!account.enabled && <small>Paused</small>}
                   </legend>
                   {calendars.map((item) => (
-                    <label
+                    <div
                       key={item.key}
                       className={`calendar-list-item ${!account.enabled ? "calendar-paused" : ""}`}
                     >
-                      <input
-                        type="checkbox"
-                        style={{ accentColor: item.color }}
-                        checked={
-                          settings.calendarVisibility[item.key] !== false
-                        }
-                        disabled={busy || !account.enabled}
-                        onChange={(event) =>
-                          patch({
-                            calendarVisibility: {
-                              [item.key]: event.target.checked,
-                            },
-                          })
-                        }
-                      />
-                      <span className="calendar-list-name">{item.name}</span>
-                      <span
-                        className="calendar-color"
-                        style={{ background: item.color }}
-                      />
-                    </label>
+                      <label className="calendar-list-toggle">
+                        <input
+                          type="checkbox"
+                          style={{ accentColor: item.color }}
+                          checked={
+                            settings.calendarVisibility[item.key] !== false
+                          }
+                          disabled={busy || !account.enabled}
+                          onChange={(event) =>
+                            patch({
+                              calendarVisibility: {
+                                [item.key]: event.target.checked,
+                              },
+                            })
+                          }
+                        />
+                        <span className="calendar-list-name">{item.name}</span>
+                        <span
+                          className="calendar-color"
+                          style={{ background: item.color }}
+                        />
+                      </label>
+                      <a
+                        className="calendar-open-link"
+                        href={googleCalendarLink(item.id, account.email, zone)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${item.name} in Google Calendar (${account.email})`}
+                        title="Open in Google Calendar"
+                      >
+                        <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+                    </div>
                   ))}
                 </fieldset>
               ))}
@@ -717,6 +732,24 @@ function CalendarBody({
                   ? ` · ${secondaryZone.replaceAll("_", " ")}`
                   : ""}
               </span>
+              {secondaryZone && (
+                <button
+                  type="button"
+                  className="zone-swap"
+                  aria-label="Swap time zones"
+                  title={`Make ${secondaryZone.replaceAll("_", " ")} the primary time zone`}
+                  disabled={busy}
+                  onClick={() =>
+                    patch({
+                      primaryTimeZone: settings.secondaryTimeZone,
+                      secondaryTimeZone: settings.primaryTimeZone,
+                    })
+                  }
+                >
+                  <ArrowRightLeft size={12} aria-hidden="true" />
+                  Swap
+                </button>
+              )}
               {compact && (
                 <span className="compact-data-note">{syncStatus.short}</span>
               )}

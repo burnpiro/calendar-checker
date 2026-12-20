@@ -2,9 +2,9 @@
 
 **Privacy first. 100% free. No subscriptions. No hidden costs.**
 
-Your work meetings, family plans and personal appointments, together in one calm view. Calendar Checker brings your Google calendars into Chrome so you can see what's next, make plans and get on with your day.
+Your work meetings, family plans and personal appointments, together in one clear view. Calendar Checker brings your Google calendars into Chrome so you can see what's next, make plans and get on with your day.
 
-[Take a look](https://burnpiro.github.io/calendar-checker/) · [Get started](docs/INSTALLATION.md) · [Our privacy promise](https://burnpiro.github.io/calendar-checker/privacy.html)
+[Take a look](https://calendar.burnpiro.com/) · [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/calendar-checker/kodmjboaehcphachdnphgggkcmmfhibg) · [Our privacy promise](https://calendar.burnpiro.com/privacy.html)
 
 ![Calendar Checker showing a week of work and personal plans](site/assets/screens/week.png)
 
@@ -21,7 +21,7 @@ _All names, accounts and events in the screenshots are fictional._
 - **Keep your saved plans close.** Already saved events remain available when you're offline. Changes wait until they can be sent to Google.
 - **Make it feel like yours.** Choose light or dark mode, a roomier or more compact layout, and the calendars and reminders that matter to you.
 
-[Explore all the features and screens →](https://burnpiro.github.io/calendar-checker/#features)
+[Explore all the features and screens →](https://calendar.burnpiro.com/#features)
 
 ## Your day is personal. It should stay that way.
 
@@ -31,7 +31,7 @@ You choose which Google accounts to connect. Sign-in and calendar updates go dir
 
 Want to keep sensitive event notes out of that saved copy? Turn on **Exclude event descriptions** in Settings. It removes previously downloaded descriptions too. Descriptions you write yourself stay with unsent changes until Google saves them, so your work isn't lost.
 
-[Read the plain-language privacy policy →](https://burnpiro.github.io/calendar-checker/privacy.html)
+[Read the plain-language privacy policy →](https://calendar.burnpiro.com/privacy.html)
 
 ## All the features. None of the fees.
 
@@ -41,7 +41,7 @@ It's also open source: anyone can look at how it works. The code is available un
 
 ## Get started
 
-Calendar Checker is in **early access**. It isn't in the Chrome Web Store yet, so this version needs manual installation and a one-time Google setup. The [installation guide](docs/INSTALLATION.md) walks through what's needed.
+[Install Calendar Checker from the Chrome Web Store](https://chromewebstore.google.com/detail/calendar-checker/kodmjboaehcphachdnphgggkcmmfhibg), then open the extension and choose which Google accounts to connect. If you prefer to build it yourself, see the [installation guide](docs/INSTALLATION.md).
 
 Once installed:
 
